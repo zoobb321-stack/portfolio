@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON VOID | Elite Performance</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Calendly link widget -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#000000",
+                        primary: "#8B0000",
+                        "primary-container": "#5C0000",
+                        surface: "#121212",
+                        "surface-variant": "#1f1f1f",
+                        "on-surface": "#e0e0e0",
+                        "on-surface-variant": "#a0a0a0",
+                        outline: "#5C0000",
+                        "outline-variant": "#2a2a2a",
+                    },
+                    fontFamily: {
+                        display: ["Sora", "sans-serif"],
+                        headline: ["Sora", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000000; color: #e0e0e0; overflow-x: hidden; }
+        ::selection { background-color: #8B0000; color: #ffffff; }
+        .glow-red { box-shadow: 0 0 15px rgba(139, 0, 0, 0.3); }
+        .glow-red-hover:hover { box-shadow: 0 0 25px rgba(139, 0, 0, 0.6); border-color: #8b0000; }
+        .glass-panel { background: rgba(18, 18, 18, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(42, 42, 42, 0.5); }
+        .text-gradient-red { background: linear-gradient(to right, #8b0000, #ff4d4d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b0000; }
+        .btn-primary { position: relative; overflow: hidden; }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease; }
+        .btn-primary:hover::before { left: 100%; }
+        /* Mobile menu slide animation */
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        .menu-open { transform: translateX(0) !important; }
+
+        /* Premium Scroll Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="antialiased font-body flex">
+    
+    <!-- Mobile Nav Wrapper -->
+    <nav class="md:hidden fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant px-6 py-4 flex justify-between items-center">
+        <span class="font-headline text-2xl font-bold tracking-tighter text-primary">IRON VOID</span>
+        <button id="mobile-menu-btn" class="text-on-surface hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-background/95 backdrop-blur-xl z-40 transform -translate-x-full md:hidden pt-24 px-6 pb-6 overflow-y-auto flex flex-col">
+        <nav class="flex flex-col gap-6">
+            <a href="#hero" class="mobile-link text-xl font-headline text-on-surface hover:text-primary transition-colors uppercase tracking-widest">Home</a>
+            <a href="#training" class="mobile-link text-xl font-headline text-on-surface hover:text-primary transition-colors uppercase tracking-widest">Training Command</a>
+            <a href="#pricing" class="mobile-link text-xl font-headline text-on-surface hover:text-primary transition-colors uppercase tracking-widest">Pricing</a>
+            <a href="#contact" class="mobile-link text-xl font-headline text-on-surface hover:text-primary transition-colors uppercase tracking-widest">Contact</a>
+        </nav>
+        <!-- Contact Pins Mobile -->
+        <div class="mt-auto pt-8 border-t border-outline-variant">
+            <div class="flex gap-6 items-center justify-center">
+                <a href="#" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-2xl">photo_camera</span></a>
+                <a href="#contact" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-2xl">mail</span></a>
+                <a href="#" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-2xl">location_on</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex flex-col h-screen w-72 fixed left-0 top-0 bg-background/90 backdrop-blur-xl border-r border-outline-variant shadow-2xl z-50 py-8 gap-8 overflow-y-auto">
+        <div class="px-8">
+            <span class="font-headline text-3xl font-bold tracking-tighter text-primary block">IRON VOID</span>
+            <span class="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1 block">ELITE PERFORMANCE</span>
+        </div>
+        
+        <nav class="flex flex-col gap-2 flex-grow">
+            <a href="#hero" class="text-on-surface hover:text-primary font-label text-sm uppercase tracking-widest pl-8 py-3 flex items-center gap-4 hover:bg-surface-variant/20 transition-colors">
+                <span class="material-symbols-outlined">home</span> Home
+            </a>
+            <a href="#training" class="text-on-surface hover:text-primary font-label text-sm uppercase tracking-widest pl-8 py-3 flex items-center gap-4 hover:bg-surface-variant/20 transition-colors">
+                <span class="material-symbols-outlined">fitness_center</span> Training Command
+            </a>
+            <a href="#pricing" class="text-on-surface hover:text-primary font-label text-sm uppercase tracking-widest pl-8 py-3 flex items-center gap-4 hover:bg-surface-variant/20 transition-colors">
+                <span class="material-symbols-outlined">payments</span> Pricing
+            </a>
+            <a href="#contact" class="text-on-surface hover:text-primary font-label text-sm uppercase tracking-widest pl-8 py-3 flex items-center gap-4 hover:bg-surface-variant/20 transition-colors">
+                <span class="material-symbols-outlined">mail</span> Contact
+            </a>
+        </nav>
+
+        <!-- Trainers -->
+        <div class="px-6 py-6 border-t border-outline-variant">
+            <h4 class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-4 pl-2">Elite Roster</h4>
+            <div class="flex flex-col gap-4">
+                <div class="group relative flex items-center gap-3 p-2 rounded cursor-pointer hover:bg-surface transition-colors">
+                    <div class="w-10 h-10 rounded-full border-2 border-outline-variant group-hover:border-primary overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=150" alt="Marcus" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-label text-sm text-on-surface group-hover:text-primary">Marcus</p>
+                        <p class="font-label text-[10px] text-on-surface-variant">Strength / Power</p>
+                    </div>
+                </div>
+                <div class="group relative flex items-center gap-3 p-2 rounded cursor-pointer hover:bg-surface transition-colors">
+                    <div class="w-10 h-10 rounded-full border-2 border-outline-variant group-hover:border-primary overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&q=80&w=150" alt="Sarah" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-label text-sm text-on-surface group-hover:text-primary">Sarah</p>
+                        <p class="font-label text-[10px] text-on-surface-variant">Endurance / Flow</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Pins -->
+        <div class="px-8 mt-auto pb-4">
+            <div class="flex gap-6 items-center">
+                <a href="#" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">photo_camera</span></a>
+                <a href="#contact" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">mail</span></a>
+                <a href="#" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">location_on</span></a>
+            </div>
+            <p class="font-label text-[10px] text-on-surface-variant mt-6">© 2026 IRON VOID.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-1 md:ml-72 relative w-full overflow-x-hidden pt-16 md:pt-0">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-12 py-20">
+            <div class="absolute inset-0 z-0 bg-background">
+                <!-- Video Background (Uses a high-quality fitness placeholder video) -->
+                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-screen">
+                    <source src="https://cdn.coverr.co/videos/coverr-man-lifting-weights-in-a-gym-5154/1080p.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/80 z-10"></div>
+            </div>
+            
+            <div class="relative z-20 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center">
+                <div class="w-full md:w-3/4 lg:w-2/3 flex flex-col gap-6">
+                    <div class="inline-block px-3 py-1 bg-surface-variant border border-outline-variant rounded text-primary font-label text-sm uppercase tracking-widest self-start glow-red reveal">
+                        <span class="material-symbols-outlined text-sm align-middle mr-1">bolt</span> Live Unbroken
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl text-on-surface uppercase leading-tight font-black reveal" style="transition-delay: 100ms;">
+                        FORGE YOUR <br>
+                        <span class="text-gradient-red">LEGACY</span>
+                    </h1>
+                    <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-xl reveal" style="transition-delay: 200ms;">
+                        Break boundaries. No excuses. Welcome to the underground elite training facility designed for those who refuse to settle for average.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 reveal" style="transition-delay: 300ms;">
+                        <a href="#pricing" class="btn-primary bg-primary text-white font-label text-center text-sm md:text-base uppercase tracking-widest px-8 py-4 rounded glow-red active:scale-95 transition-all inline-block">
+                            START FREE TRIAL
+                        </a>
+                        <a href="#contact" class="bg-transparent border border-outline text-on-surface text-center font-label text-sm md:text-base uppercase tracking-widest px-8 py-4 rounded hover:bg-surface-variant transition-colors active:scale-95 inline-block">
+                            BOOK A TOUR
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll Down -->
+            <a href="#stats" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined text-3xl">arrow_downward</span>
+            </a>
+        </section>
+
+        <!-- Animated Statistics Section -->
+        <section id="stats" class="py-16 px-6 md:px-12 max-w-7xl mx-auto bg-background border-b border-outline-variant/30 relative z-10 -mt-10">
+            <div class="glass-panel rounded-xl p-8 shadow-2xl">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="reveal">
+                        <div class="font-display text-4xl md:text-5xl font-black text-white mb-2"><span class="counter" data-target="500">0</span>+</div>
+                        <div class="font-label text-xs text-primary uppercase tracking-widest">Active Spartans</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 100ms;">
+                        <div class="font-display text-4xl md:text-5xl font-black text-white mb-2"><span class="counter" data-target="24">0</span>/7</div>
+                        <div class="font-label text-xs text-primary uppercase tracking-widest">Facility Access</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 200ms;">
+                        <div class="font-display text-4xl md:text-5xl font-black text-white mb-2"><span class="counter" data-target="15">0</span></div>
+                        <div class="font-label text-xs text-primary uppercase tracking-widest">Elite Coaches</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 300ms;">
+                        <div class="font-display text-4xl md:text-5xl font-black text-white mb-2"><span class="counter" data-target="100">0</span>%</div>
+                        <div class="font-label text-xs text-primary uppercase tracking-widest">Raw Results</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Command / Dashboard Features -->
+        <section id="training" class="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-background">
+            <div class="mb-16 text-center md:text-left">
+                <h2 class="font-display text-4xl md:text-5xl text-on-surface mb-4 uppercase font-bold">TRAINING COMMAND</h2>
+                <p class="font-body text-lg text-on-surface-variant max-w-2xl mx-auto md:mx-0">Elite access to proprietary performance metrics and active protocols. A glimpse into the void.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Main Feature Card -->
+                <div class="lg:col-span-8 bg-surface border border-outline-variant hover:border-primary transition-colors duration-300 rounded-lg overflow-hidden relative group min-h-[400px] flex flex-col justify-end p-8 shadow-2xl">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=800" alt="Active Program" class="w-full h-full object-cover opacity-30 group-hover:opacity-50 transition-opacity duration-700 mix-blend-luminosity">
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="inline-block bg-primary-container text-white px-3 py-1 font-label text-xs uppercase tracking-widest mb-4 rounded">ACTIVE PROTOCOL PREVIEW</div>
+                        <h3 class="font-headline text-3xl md:text-4xl text-white mb-2 font-bold">HYPERTROPHY PHASE III</h3>
+                        <p class="font-body text-base text-on-surface-variant mb-6 max-w-md">Week 4 of 8. Focus on eccentric control and maximal time under tension. Next session: Heavy Pull.</p>
+                    </div>
+                </div>
+                
+                <!-- Stats / Milestones -->
+                <div class="lg:col-span-4 flex flex-col gap-8">
+                    <!-- Readiness Score -->
+                    <div class="bg-surface border border-outline-variant rounded-lg p-6 flex flex-col gap-4 hover:border-primary transition-colors shadow-xl">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-label text-xs uppercase text-on-surface-variant tracking-widest">Readiness Score</h4>
+                            <span class="material-symbols-outlined text-primary">monitor_heart</span>
+                        </div>
+                        <div class="flex items-end gap-2">
+                            <span class="font-display text-5xl text-white leading-none font-bold">87</span>
+                            <span class="font-label text-xs text-on-surface-variant mb-1">/ 100</span>
+                        </div>
+                        <div class="w-full h-2 bg-[#080808] rounded-full overflow-hidden mt-2">
+                            <div class="h-full bg-gradient-to-r from-primary-container to-primary w-[87%]"></div>
+                        </div>
+                        <p class="font-label text-xs text-primary mt-1">Optimum state for heavy loading.</p>
+                    </div>
+                    
+                    <!-- Milestones -->
+                    <div class="bg-surface border border-outline-variant rounded-lg p-6 flex-1 hover:border-primary transition-colors shadow-xl">
+                        <h4 class="font-label text-xs uppercase text-on-surface-variant tracking-widest border-b border-outline-variant pb-4 mb-4">Milestone Tracking</h4>
+                        <ul class="flex flex-col gap-4">
+                            <li class="flex justify-between items-center group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+                                        <span class="material-symbols-outlined text-sm">keyboard_double_arrow_up</span>
+                                    </div>
+                                    <span class="font-body text-sm text-white">Deadlift</span>
+                                </div>
+                                <span class="font-label text-sm text-primary font-bold">405 lbs</span>
+                            </li>
+                            <li class="flex justify-between items-center group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+                                        <span class="material-symbols-outlined text-sm">keyboard_double_arrow_up</span>
+                                    </div>
+                                    <span class="font-body text-sm text-white">Bench Press</span>
+                                </div>
+                                <span class="font-label text-sm text-primary font-bold">275 lbs</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Transformations (Social Proof for US Market) -->
+        <section id="transformations" class="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-background">
+            <div class="mb-16 text-center">
+                <h2 class="font-display text-4xl md:text-5xl text-on-surface mb-4 uppercase font-bold">PROVEN IN THE <span class="text-primary">VOID</span></h2>
+                <p class="font-body text-lg text-on-surface-variant max-w-2xl mx-auto">Results don't lie. Blood, sweat, and iron. Real transformations from the elite.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-surface border border-outline-variant rounded-lg p-8 relative hover:border-primary transition-colors reveal shadow-xl">
+                    <span class="material-symbols-outlined text-4xl text-primary/30 absolute top-6 right-6">format_quote</span>
+                    <div class="flex gap-1 text-primary mb-6">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body text-on-surface-variant text-sm italic mb-8">"I tried 5 different gyms in New York. None of them pushed me like IRON VOID. The Hypertrophy Phase III protocol added 15lbs of lean mass to my frame in 12 weeks. Unmatched."</p>
+                    <div class="flex items-center gap-4 border-t border-outline-variant pt-6">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+                            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=150" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-label text-sm text-white uppercase tracking-widest">James T.</h4>
+                            <p class="font-label text-[10px] text-primary">Lost 20lbs Fat / Gained 15lbs Muscle</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-surface border border-outline-variant rounded-lg p-8 relative hover:border-primary transition-colors reveal shadow-xl" style="transition-delay: 100ms;">
+                    <span class="material-symbols-outlined text-4xl text-primary/30 absolute top-6 right-6">format_quote</span>
+                    <div class="flex gap-1 text-primary mb-6">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body text-on-surface-variant text-sm italic mb-8">"The coaches here don't just train you; they rebuild your mindset. I broke my deadlift plateau in 3 weeks. The facility access and data tracking make this place worth every penny."</p>
+                    <div class="flex items-center gap-4 border-t border-outline-variant pt-6">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-label text-sm text-white uppercase tracking-widest">Elena R.</h4>
+                            <p class="font-label text-[10px] text-primary">Powerlifting Competitor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-surface border border-outline-variant rounded-lg p-8 relative hover:border-primary transition-colors reveal shadow-xl md:col-span-2 lg:col-span-1" style="transition-delay: 200ms;">
+                    <span class="material-symbols-outlined text-4xl text-primary/30 absolute top-6 right-6">format_quote</span>
+                    <div class="flex gap-1 text-primary mb-6">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body text-on-surface-variant text-sm italic mb-8">"I was skeptical about the price of the Black Hole tier, but the 1-on-1 coaching completely transformed my physique. This isn't a gym; it's a war room for your body."</p>
+                    <div class="flex items-center gap-4 border-t border-outline-variant pt-6">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-label text-sm text-white uppercase tracking-widest">Marcus V.</h4>
+                            <p class="font-label text-[10px] text-primary">Executive Athlete</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-background border-t border-outline-variant/30">
+            <div class="text-center mb-16 md:mb-24">
+                <h2 class="font-display text-4xl md:text-5xl text-on-surface mb-6 uppercase font-black">CHOOSE YOUR <span class="text-primary">SUFFERING</span></h2>
+                <p class="font-body text-lg text-on-surface-variant max-w-2xl mx-auto">Access to the most brutal, effective training protocols on earth. Select your tier and prepare to cross the threshold.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-16">
+                <!-- Tier 1 -->
+                <div class="glass-panel rounded-xl p-8 flex flex-col relative overflow-hidden group hover:border-primary transition-colors duration-300">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-outline-variant group-hover:bg-primary transition-colors duration-300"></div>
+                    <div class="mb-8">
+                        <h3 class="font-headline text-2xl text-on-surface uppercase mb-2 font-bold">VOID PASS</h3>
+                        <p class="font-body text-sm text-on-surface-variant mb-6 h-12">The foundational entry into the void. Essential access for the committed.</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-display text-5xl text-on-surface font-bold">$150</span>
+                            <span class="font-label text-sm text-on-surface-variant uppercase">/ mo</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-12 flex-1">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">Access to Main Floor</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">Standard Equipment</span>
+                        </li>
+                    </ul>
+                    <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/your-calendly-link'});return false;" class="text-center block w-full py-4 bg-transparent border border-outline text-on-surface font-label text-sm uppercase tracking-widest hover:bg-primary hover:text-white transition-colors rounded">SELECT VOID PASS</a>
+                </div>
+                
+                <!-- Tier 2 (Highlighted) -->
+                <div class="glass-panel rounded-xl p-8 flex flex-col relative overflow-hidden glow-red border-primary transform md:-translate-y-4 bg-surface">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+                    <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded font-label text-[10px] uppercase tracking-widest">MOST INTENSE</div>
+                    <div class="mb-8 mt-4">
+                        <h3 class="font-headline text-2xl text-primary uppercase mb-2 font-bold">ELITE IRON</h3>
+                        <p class="font-body text-sm text-on-surface-variant mb-6 h-12">Full arsenal access. For those pushing beyond physical limits.</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-display text-5xl text-on-surface font-bold">$280</span>
+                            <span class="font-label text-sm text-on-surface-variant uppercase">/ mo</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-12 flex-1">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">Everything in Void Pass</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">Elite Powerlifting Platforms</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">Advanced Recovery Zone</span>
+                        </li>
+                    </ul>
+                    <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/your-calendly-link'});return false;" class="text-center block w-full py-4 bg-primary text-white font-label text-sm uppercase tracking-widest hover:bg-[#a00000] transition-colors rounded glow-red">SELECT ELITE IRON</a>
+                </div>
+                
+                <!-- Tier 3 -->
+                <div class="glass-panel rounded-xl p-8 flex flex-col relative overflow-hidden group hover:border-primary transition-colors duration-300">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-outline-variant group-hover:bg-primary transition-colors duration-300"></div>
+                    <div class="mb-8">
+                        <h3 class="font-headline text-2xl text-on-surface uppercase mb-2 font-bold">BLACK HOLE</h3>
+                        <p class="font-body text-sm text-on-surface-variant mb-6 h-12">Total immersion. Unrestricted access to the void's deepest resources.</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-display text-5xl text-on-surface font-bold">$500</span>
+                            <span class="font-label text-sm text-on-surface-variant uppercase">/ mo</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-12 flex-1">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">Everything in Elite Iron</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">24/7 Private Access</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            <span class="font-body text-sm text-on-surface">1-on-1 Weekly Coaching</span>
+                        </li>
+                    </ul>
+                    <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/your-calendly-link'});return false;" class="text-center block w-full py-4 bg-transparent border border-outline text-on-surface font-label text-sm uppercase tracking-widest hover:bg-primary hover:text-white transition-colors rounded">SELECT BLACK HOLE</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Formspree Section -->
+        <section id="contact" class="py-24 px-6 md:px-12 max-w-4xl mx-auto bg-background border-t border-outline-variant/30">
+            <div class="mb-12 text-center">
+                <h2 class="font-display text-4xl text-on-surface mb-4 uppercase font-bold">ENTER THE VOID</h2>
+                <p class="font-body text-lg text-on-surface-variant">Send a transmission to command. We'll respond if you're ready.</p>
+            </div>
+            
+            <form action="https://formspree.io/f/xvgopeev" method="POST" class="flex flex-col gap-6 bg-surface p-8 rounded-xl border border-outline-variant shadow-2xl">
+                <!-- Change action to your real Formspree endpoint -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label for="name" class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Your Designation</label>
+                        <input type="text" id="name" name="name" required class="bg-[#080808] border border-outline-variant text-on-surface rounded p-4 font-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="email" class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Comms Link (Email)</label>
+                        <input type="email" id="email" name="email" required class="bg-[#080808] border border-outline-variant text-on-surface rounded p-4 font-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors">
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="message" class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Transmission Details</label>
+                    <textarea id="message" name="message" rows="4" required class="bg-[#080808] border border-outline-variant text-on-surface rounded p-4 font-body focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-y"></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full py-4 mt-4 bg-primary text-white font-label text-sm uppercase tracking-widest rounded hover:bg-[#a00000] transition-colors glow-red">
+                    TRANSMIT
+                </button>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-[#080808] py-12 px-6 md:px-12 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="font-headline text-2xl font-bold tracking-tighter text-primary">IRON VOID</div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+                <a href="#" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Terms</a>
+                <a href="#" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Safety</a>
+            </div>
+            <div class="font-label text-xs uppercase tracking-widest text-on-surface-variant">
+                © 2024 IRON VOID. NO WEAKNESS.
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('menu-open');
+            const icon = mobileMenuBtn.querySelector('span');
+            if (mobileMenu.classList.contains('menu-open')) {
+                icon.innerText = 'close';
+            } else {
+                icon.innerText = 'menu';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(mobileMenu.classList.contains('menu-open')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Premium Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Target specific elements to reveal
+            const elementsToReveal = document.querySelectorAll('#hero > div:not(.absolute), section#training > div, .glass-panel, .bg-surface');
+            
+            elementsToReveal.forEach((el, index) => {
+                el.classList.add('reveal');
+                // Optional: add slight stagger based on index if desired
+                // el.style.transitionDelay = `${(index % 3) * 0.1}s`;
+            });
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Only animate once
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // Animated Counter Logic
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // The lower the slower
+
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const updateCount = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText;
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 15);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        });
+    </script>
+</body>
+</html>
